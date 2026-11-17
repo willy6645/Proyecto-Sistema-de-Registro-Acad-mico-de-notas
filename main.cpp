@@ -9,16 +9,6 @@ int main() {
     int numEst = 0;
     double matrizNotas[MAX_EST][MAX_EVAL] = {0.0};
     
-    // --- DATOS DE PRUEBA QUEMADOS PARA TESTEAR TU MODULO ---
-    numEst = 2;
-    listaEstudiantes[0] = {"20261001", "Perez", "Juan", {1,1,2000}, 10.5, "DESAPROBADO", true};
-    listaEstudiantes[1] = {"20261002", "Gomez", "Ana", {15,6,2001}, 15.0, "APROBADO", true};
-    
-    // Notas descendentes para Juan (forzar alerta de riesgo)
-    matrizNotas[0][3] = 16.0;
-    matrizNotas[0][4] = 12.0;
-    matrizNotas[0][5] = 09.0;
-
     int opcionPrincipal, opcionSub;
 
     // 2. Bucle del Menú Principal
@@ -46,7 +36,7 @@ int main() {
                 cout << "\n[ Modulo 3: Estadisticas en construccion... ]\n";
                 break;
             case 4:
-                // SUBMENU DE TU PARTE
+                // SUBMENU
                 do {
                     cout << "\n--- SUBMENU: ARCHIVOS Y REPORTES ---\n";
                     cout << "1. Guardar Registros y Notas en Binario\n";
