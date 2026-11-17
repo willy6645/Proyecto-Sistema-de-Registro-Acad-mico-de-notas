@@ -7,42 +7,43 @@ using namespace std;
 
 // 13. Guardar en Archivos Binarios
 void guardarArchivosBin(Estudiante listaEst[], int numEst, double* ptrMatriz, int totalEval) {
-    ofstream archEst("estudiantes.dat", ios::binary);
+    system("mkdir \"C:\\Nueva carpeta\" > nul 2>&1");
+
+    ofstream archEst("C:\\Nueva carpeta\\estudiantes.dat", ios::binary);
     if(!archEst) {
         cout << "Error al crear estudiantes.dat\n";
     } else {
         archEst.write(reinterpret_cast<char*>(&numEst), sizeof(int));
         archEst.write(reinterpret_cast<char*>(listaEst), numEst * sizeof(Estudiante));
         archEst.close();
-        cout << "Archivo estudiantes.dat guardado correctamente.\n";
+        cout << "Archivo estudiantes.dat guardado correctamente en C:\\Nueva carpeta.\n";
     }
 
-    ofstream archNotas("notas.dat", ios::binary);
+    ofstream archNotas("C:\\Nueva carpeta\\notas.dat", ios::binary);
     if(!archNotas) {
         cout << "Error al crear notas.dat\n";
     } else {
-        // Guarda el bloque completo de memoria apuntado por la matriz
         archNotas.write(reinterpret_cast<char*>(ptrMatriz), numEst * totalEval * sizeof(double));
         archNotas.close();
-        cout << "Archivo notas.dat guardado correctamente.\n";
+        cout << "Archivo notas.dat guardado correctamente en C:\\Nueva carpeta.\n";
     }
 }
 
-// 14. Respaldo de Archivos (Operacion bloque a bloque)
+// 14. Respaldo de Archivos
 bool respaldarArchivos() {
-    // Respaldo de estudiantes
-    ifstream archOrig("estudiantes.dat", ios::binary);
-    ofstream archDest("estudiantes.bak", ios::binary);
+    system("mkdir \"C:\\Nueva carpeta\" > nul 2>&1");
+
+    ifstream archOrig("C:\\Nueva carpeta\\estudiantes.dat", ios::binary);
+    ofstream archDest("C:\\Nueva carpeta\\estudiantes.bak", ios::binary);
     if(!archOrig || !archDest) return false;
     
-    archDest << archOrig.rdbuf(); // Copia eficiente de todo el buffer
+    archDest << archOrig.rdbuf(); 
     
     archOrig.close();
     archDest.close();
     
-    // Respaldo de notas
-    ifstream notasOrig("notas.dat", ios::binary);
-    ofstream notasDest("notas.bak", ios::binary);
+    ifstream notasOrig("C:\\Nueva carpeta\\notas.dat", ios::binary);
+    ofstream notasDest("C:\\Nueva carpeta\\notas.bak", ios::binary);
     if(notasOrig && notasDest) {
         notasDest << notasOrig.rdbuf();
         notasOrig.close();
@@ -53,7 +54,9 @@ bool respaldarArchivos() {
 
 // 15. Exportar Acta en Texto
 void exportarActaTexto(Estudiante listaEst[], int numEst) {
-    ofstream archActa("acta.txt");
+    system("mkdir \"C:\\Nueva carpeta\" > nul 2>&1");
+
+    ofstream archActa("C:\\Nueva carpeta\\acta.txt");
     if(!archActa) {
         cout << "Error al crear acta.txt\n";
         return;
@@ -74,7 +77,7 @@ void exportarActaTexto(Estudiante listaEst[], int numEst) {
     }
     archActa << "========================================================\n";
     archActa.close();
-    cout << "Acta exportada exitosamente a acta.txt\n";
+    cout << "Acta exportada exitosamente a C:\\Nueva carpeta\\acta.txt\n";
 }
 
 // 16. Innovacion - Deteccion de Riesgo Academico
@@ -88,12 +91,10 @@ void detectarRiesgoAcad(Estudiante listaEst[], int numEst, double* ptrMatriz, in
     bool riesgoDetectado = false;
     for(int i = 0; i < numEst; i++) {
         if(listaEst[i].activo) {
-            // Aritmetica de apuntadores para extraer las ultimas 3 evaluaciones
             double nota1 = *(ptrMatriz + (i * totalEval) + (totalEval - 3));
             double nota2 = *(ptrMatriz + (i * totalEval) + (totalEval - 2));
             double nota3 = *(ptrMatriz + (i * totalEval) + (totalEval - 1));
             
-            // Verifica tendencia estrictamente descendente
             if(nota1 > nota2 && nota2 > nota3) {
                 cout << "CÓDIGO: " << listaEst[i].codigo << " - " << listaEst[i].apellidos << "\n";
                 cout << "  Historial reciente: " << nota1 << " -> " << nota2 << " -> " << nota3 << "\n";
