@@ -16,10 +16,10 @@ int main() {
         cout << "\n=======================================================\n";
         cout << "   SISTEMA DE REGISTRO ACADEMICO DE NOTAS - GRUPO 4    \n";
         cout << "=======================================================\n";
-        cout << "1. Gestion de Estudiantes (Integrante 1)\n";
-        cout << "2. Matriz de Notas y Promedios (Integrante 2)\n";
-        cout << "3. Estadisticas y Cuadro de Merito (Integrante 3)\n";
-        cout << "4. Archivos, Reportes e Innovacion (Integrante 4 - Tu)\n";
+        cout << "1. Gestion de Estudiante\n";
+        cout << "2. Matriz de Notas y Promedios\n";
+        cout << "3. Estadisticas y Cuadro de Merito\n";
+        cout << "4. Archivos, Reportes e Innovacion\n";
         cout << "5. Salir del Sistema\n";
         cout << "-------------------------------------------------------\n";
         cout << "Ingrese una opcion: ";
