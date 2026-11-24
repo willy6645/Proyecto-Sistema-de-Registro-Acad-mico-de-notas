@@ -20,7 +20,29 @@ struct Estudiante {
     bool activo;
 };
 
-// Declaraciones de los modulos del Integrante 4
+// Modulo 1
+bool validarFecha(int dia, int mes, int anio);
+int  buscarPorCodigo(const Estudiante lista[], int n, const char codigo[]);
+void registrarEstudiante(Estudiante lista[], int &numEst);
+void modificarOEliminarEst(Estudiante lista[], int n);
+int  leerEntero(const char mensaje[], int minimo, int maximo);
+void leerCadena(const char mensaje[], char destino[], int tam);
+void leerFecha(Fecha &f);
+void mostrarEstudiantes(const Estudiante lista[], int n);
+
+// Modulo 2
+void   configurarPesos(double pesos[], int totalEval);
+bool   registrarNotaPuntero(double *ptrMatriz, int filaEst, int colEval, int totalCols, double nota);
+double sumarFilaRecursiva(double *ptrMatriz, double pesos[], int filaEst, int colEval, int totalCols);
+void   actualizarPromedios(Estudiante lista[], int n, double *ptrMatriz, double pesos[], double notaMinima);
+
+// Modulo 3
+void   ordenarCuadroMerito(Estudiante lista[], double matriz[][MAX_EVAL], int n);
+void   calcularMaxMinProm(Estudiante lista[], int n, double &notaMax, double &notaMin, double &promSeccion);
+double calcularDesvEstandar(double *ptrProm, int n, double media);
+void   mostrarHistograma(Estudiante lista[], int n);
+
+// Modulo 4
 void guardarArchivosBin(Estudiante listaEst[], int numEst, double* ptrMatriz, int totalEval);
 bool respaldarArchivos();
 void exportarActaTexto(Estudiante listaEst[], int numEst);

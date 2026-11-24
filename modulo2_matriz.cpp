@@ -1,26 +1,9 @@
 #include <iostream>
 #include <cmath>
+#include <cstring>
+#include "estructuras.h"
 
 using namespace std;
-
-const int MAX_EST = 40;
-const int MAX_EVAL = 6;
-
-struct Fecha {
-    int dia;
-    int mes;
-    int anio;
-};
-
-struct Estudiante {
-    char codigo[12];
-    char apellidos[40];
-    char nombres[40];
-    Fecha nacimiento;
-    double promedio;
-    char condicion[15];
-    bool activo;
-};
 
 void configurarPesos(double pesos[], int totalEval) {
     double suma;
@@ -38,6 +21,7 @@ void configurarPesos(double pesos[], int totalEval) {
             cout << "Error: los pesos no suman 1.0" << endl;
         }
     } while (abs(suma - 1.0) > 0.001);
+    cout << "Pesos configurados correctamente." << endl;
 }
 
 bool registrarNotaPuntero(double *ptrMatriz, int filaEst, int colEval, int totalCols, double nota) {
@@ -54,7 +38,7 @@ double sumarFilaRecursiva(double *ptrMatriz, double pesos[], int filaEst, int co
     }
     double notaActual = *(ptrMatriz + (filaEst * totalCols) + colEval);
     double pesoActual = pesos[colEval];
-    
+
     return (notaActual * pesoActual) + sumarFilaRecursiva(ptrMatriz, pesos, filaEst, colEval - 1, totalCols);
 }
 
@@ -63,15 +47,11 @@ void actualizarPromedios(Estudiante lista[], int n, double *ptrMatriz, double pe
         if (lista[i].activo == true) {
             double prom = sumarFilaRecursiva(ptrMatriz, pesos, i, MAX_EVAL - 1, MAX_EVAL);
             lista[i].promedio = prom;
-            
+
             if (prom >= notaMinima) {
-                string cond = "APROBADO";
-                for(int k=0; k<9; k++) lista[i].condicion[k] = cond[k];
-                lista[i].condicion[9] = '\0';
+                strcpy(lista[i].condicion, "APROBADO");
             } else {
-                string cond = "DESAPROBADO";
-                for(int k=0; k<12; k++) lista[i].condicion[k] = cond[k];
-                lista[i].condicion[11] = '\0';
+                strcpy(lista[i].condicion, "DESAPROBADO");
             }
         }
     }

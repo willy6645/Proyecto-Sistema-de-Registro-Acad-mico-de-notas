@@ -30,12 +30,10 @@ void ordenarCuadroMerito(Estudiante lista[], double matriz[][MAX_EVAL], int n) {
         }
 
         if (posMax != i) {
-            // Intercambiar registros de estudiantes
             auxEst = lista[i];
             lista[i] = lista[posMax];
             lista[posMax] = auxEst;
 
-            // Sincronizar las filas correspondientes en la matriz de notas
             for (int k = 0; k < MAX_EVAL; k++) {
                 auxNota = matriz[i][k];
                 matriz[i][k] = matriz[posMax][k];
@@ -44,15 +42,15 @@ void ordenarCuadroMerito(Estudiante lista[], double matriz[][MAX_EVAL], int n) {
         }
     }
 
-    cout << "\n========================================================\n";
-    cout << "               CUADRO DE MERITO DE LA SECCION           \n";
-    cout << "========================================================\n";
-    cout << left << setw(5) << "N°"
+    cout << "\n========================================================================\n";
+    cout << "                     CUADRO DE MERITO DE LA SECCION                     \n";
+    cout << "========================================================================\n";
+    cout << left << setw(5) << "N."
          << setw(12) << "CODIGO"
-         << setw(30) << "APELLIDOS Y NOMBRES"
+         << setw(35) << "APELLIDOS Y NOMBRES"
          << setw(9) << "PROM"
          << "CONDICION\n";
-    cout << "--------------------------------------------------------\n";
+    cout << "------------------------------------------------------------------------\n";
 
     int orden = 1;
     for (int i = 0; i < n; i++) {
@@ -60,7 +58,7 @@ void ordenarCuadroMerito(Estudiante lista[], double matriz[][MAX_EVAL], int n) {
             string nombreCompleto = string(lista[i].apellidos) + ", " + string(lista[i].nombres);
             cout << left << setw(5) << orden
                  << setw(12) << lista[i].codigo
-                 << setw(30) << nombreCompleto
+                 << setw(35) << nombreCompleto
                  << fixed << setprecision(2) << setw(9) << lista[i].promedio
                  << lista[i].condicion << "\n";
             orden++;
@@ -69,7 +67,7 @@ void ordenarCuadroMerito(Estudiante lista[], double matriz[][MAX_EVAL], int n) {
     if (orden == 1) {
         cout << "No hay estudiantes activos registrados.\n";
     }
-    cout << "========================================================\n";
+    cout << "========================================================================\n";
 }
 
 // 10. Calcular Maxima, Minima y Promedio General (Paso por Referencia)
