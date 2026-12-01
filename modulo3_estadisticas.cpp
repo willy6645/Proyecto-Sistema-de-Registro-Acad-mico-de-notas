@@ -143,3 +143,4 @@ void mostrarHistograma(Estudiante lista[], int n) {
     }
     cout << "----------------------------------------------\n";
 }
+
