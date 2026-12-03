@@ -45,9 +45,6 @@ bool respaldarArchivos() {
     return true;
 }
 
-// CAMBIO: funciones nuevas. Leen estudiantes y notas guardados para que sigan disponibles
-//         al cerrar y volver a abrir el programa.
-// CAMBIO: auxiliar que intenta leer un par de archivos (por ejemplo .dat o .bak)
 static bool leerParArchivos(const char nombreEst[], const char nombreNotas[],
                             Estudiante listaEst[], int &numEst, double* ptrMatriz, int totalEval) {
     ifstream archEst(nombreEst, ios::binary);
