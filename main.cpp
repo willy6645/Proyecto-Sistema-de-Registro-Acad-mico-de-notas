@@ -8,16 +8,12 @@ int main() {
     Estudiante listaEstudiantes[MAX_EST];
     int numEst = 0;
     double matrizNotas[MAX_EST][MAX_EVAL] = {0.0};
-    // CAMBIO: los pesos quedan predeterminados y fijos: nota 1 (10%), nota 2 (10%), nota 3 (10%),
-    //         laboratorio (10%), parcial (30%) y final (30%). Ya no se pueden modificar desde el menu.
     double pesosEvaluaciones[MAX_EVAL] = {0.10, 0.10, 0.10, 0.10, 0.30, 0.30};
-    // CAMBIO: nombres de cada evaluacion, usados para pedir las notas en orden
     const char *nombresEval[MAX_EVAL] = {"nota 1", "nota 2", "nota 3",
                                          "nota de laboratorio", "nota de parcial", "nota de final"};
     double notaMinima = 10.5;
     double *ptrMatriz = &matrizNotas[0][0];
 
-    // CAMBIO: al abrir el programa se leen los datos ya guardados (estudiantes.dat / notas.dat)
     if (cargarArchivosBin(listaEstudiantes, numEst, ptrMatriz, MAX_EVAL)) {
         cout << "Datos guardados cargados correctamente (" << numEst << " estudiante(s)).\n";
     } else {
@@ -67,16 +63,13 @@ int main() {
                     opcionSub = leerEntero("Seleccione: ", 0, 2);   // CAMBIO: maximo 2 en lugar de 3
 
                     switch (opcionSub) {
-                        case 1: {   // CAMBIO: antes era case 2
+                        case 1: {
                             char codBuscado[12];
                             leerCadena("Ingrese codigo del alumno: ", codBuscado, 12);   // CAMBIO: texto del mensaje
                             int indexEst = buscarPorCodigo(listaEstudiantes, numEst, codBuscado);
                             if (indexEst != -1) {
-                                // CAMBIO: ya no se pregunta "N de evaluacion"; se piden las 6 notas en orden:
-                                //         nota 1, nota 2, nota 3, laboratorio, parcial y final
                                 for (int numEval = 0; numEval < MAX_EVAL; numEval++) {
                                     bool notaValida;
-                                    // CAMBIO: si la nota es invalida se vuelve a pedir la misma nota
                                     do {
                                         double notaIngresada;
                                         cout << "Ingrese su " << nombresEval[numEval] << " (0 a 20): ";
@@ -93,7 +86,7 @@ int main() {
                                         }
                                     } while (!notaValida);
                                 }
-                                cout << "Notas guardadas correctamente.\n";   // CAMBIO: mensaje en plural
+                                cout << "Notas guardadas correctamente.\n"; 
                             } else {
                                 cout << "El estudiante no existe.\n";
                             }
