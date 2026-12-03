@@ -45,6 +45,8 @@ void   mostrarHistograma(Estudiante lista[], int n);
 // Modulo 4
 void guardarArchivosBin(Estudiante listaEst[], int numEst, double* ptrMatriz, int totalEval);
 bool respaldarArchivos();
+// CAMBIO: nueva funcion para leer los datos guardados al abrir el programa
+bool cargarArchivosBin(Estudiante listaEst[], int &numEst, double* ptrMatriz, int totalEval);
 void exportarActaTexto(Estudiante listaEst[], int numEst);
 void detectarRiesgoAcad(Estudiante listaEst[], int numEst, double* ptrMatriz, int totalEval);
 

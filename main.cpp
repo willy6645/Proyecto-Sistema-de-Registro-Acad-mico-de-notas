@@ -8,9 +8,21 @@ int main() {
     Estudiante listaEstudiantes[MAX_EST];
     int numEst = 0;
     double matrizNotas[MAX_EST][MAX_EVAL] = {0.0};
+    // CAMBIO: los pesos quedan predeterminados y fijos: nota 1 (10%), nota 2 (10%), nota 3 (10%),
+    //         laboratorio (10%), parcial (30%) y final (30%). Ya no se pueden modificar desde el menu.
     double pesosEvaluaciones[MAX_EVAL] = {0.10, 0.10, 0.10, 0.10, 0.30, 0.30};
+    // CAMBIO: nombres de cada evaluacion, usados para pedir las notas en orden
+    const char *nombresEval[MAX_EVAL] = {"nota 1", "nota 2", "nota 3",
+                                         "nota de laboratorio", "nota de parcial", "nota de final"};
     double notaMinima = 10.5;
     double *ptrMatriz = &matrizNotas[0][0];
+
+    // CAMBIO: al abrir el programa se leen los datos ya guardados (estudiantes.dat / notas.dat)
+    if (cargarArchivosBin(listaEstudiantes, numEst, ptrMatriz, MAX_EVAL)) {
+        cout << "Datos guardados cargados correctamente (" << numEst << " estudiante(s)).\n";
+    } else {
+        cout << "No se encontraron datos guardados. Se inicia con el sistema vacio.\n";
+    }
 
     int opcionPrincipal, opcionSub;
 
@@ -47,42 +59,47 @@ int main() {
             case 2:
                 do {
                     cout << "\n--- 2. GESTION DE EVALUACIONES ---\n";
-                    cout << "1. Configuracion de pesos\n";
-                    cout << "2. Registro de notas\n";
-                    cout << "3. Actualizacion de promedios\n";
+                    // CAMBIO: se elimino la opcion "Configuracion de pesos" (los pesos ahora son fijos)
+                    //         y el menu se renumero: 1 = Registro de notas, 2 = Actualizacion de promedios
+                    cout << "1. Registro de notas\n";
+                    cout << "2. Actualizacion de promedios\n";
                     cout << "0. Volver al Menu Principal\n";
-                    opcionSub = leerEntero("Seleccione: ", 0, 3);
+                    opcionSub = leerEntero("Seleccione: ", 0, 2);   // CAMBIO: maximo 2 en lugar de 3
 
                     switch (opcionSub) {
-                        case 1:
-                            configurarPesos(pesosEvaluaciones, MAX_EVAL);
-                            break;
-                        case 2: {
+                        case 1: {   // CAMBIO: antes era case 2
                             char codBuscado[12];
-                            leerCadena("Ingrese codigo del estudiante: ", codBuscado, 12);
+                            leerCadena("Ingrese codigo del alumno: ", codBuscado, 12);   // CAMBIO: texto del mensaje
                             int indexEst = buscarPorCodigo(listaEstudiantes, numEst, codBuscado);
                             if (indexEst != -1) {
-                                int numEval = leerEntero("N de evaluacion (0 a 5): ", 0, MAX_EVAL - 1);
-                                double notaIngresada;
-                                cout << "Ingrese la nota (0 a 20): ";
-                                cin >> notaIngresada;
-                                if (cin.fail()) {
-                                    cin.clear();
-                                    notaIngresada = -1;
-                                }
-                                cin.ignore(10000, '\n');
+                                // CAMBIO: ya no se pregunta "N de evaluacion"; se piden las 6 notas en orden:
+                                //         nota 1, nota 2, nota 3, laboratorio, parcial y final
+                                for (int numEval = 0; numEval < MAX_EVAL; numEval++) {
+                                    bool notaValida;
+                                    // CAMBIO: si la nota es invalida se vuelve a pedir la misma nota
+                                    do {
+                                        double notaIngresada;
+                                        cout << "Ingrese su " << nombresEval[numEval] << " (0 a 20): ";
+                                        cin >> notaIngresada;
+                                        if (cin.fail()) {
+                                            cin.clear();
+                                            notaIngresada = -1;
+                                        }
+                                        cin.ignore(10000, '\n');
 
-                                if (registrarNotaPuntero(ptrMatriz, indexEst, numEval, MAX_EVAL, notaIngresada)) {
-                                    cout << "Nota guardada correctamente.\n";
-                                } else {
-                                    cout << "Error: nota fuera de rango (0 a 20).\n";
+                                        notaValida = registrarNotaPuntero(ptrMatriz, indexEst, numEval, MAX_EVAL, notaIngresada);
+                                        if (!notaValida) {
+                                            cout << "Error: nota fuera de rango (0 a 20).\n";
+                                        }
+                                    } while (!notaValida);
                                 }
+                                cout << "Notas guardadas correctamente.\n";   // CAMBIO: mensaje en plural
                             } else {
                                 cout << "El estudiante no existe.\n";
                             }
                             break;
                         }
-                        case 3:
+                        case 2:   // CAMBIO: antes era case 3
                             actualizarPromedios(listaEstudiantes, numEst, ptrMatriz, pesosEvaluaciones, notaMinima);
                             cout << "Promedios calculados y actualizados.\n";
                             break;

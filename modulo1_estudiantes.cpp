@@ -149,4 +149,3 @@ void mostrarEstudiantes(const Estudiante lista[], int n) {
     }
     if (cont == 0) cout << "(sin estudiantes registrados)\n";
 }
-

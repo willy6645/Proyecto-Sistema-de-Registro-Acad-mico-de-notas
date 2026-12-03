@@ -45,6 +45,39 @@ bool respaldarArchivos() {
     return true;
 }
 
+// CAMBIO: funciones nuevas. Leen estudiantes y notas guardados para que sigan disponibles
+//         al cerrar y volver a abrir el programa.
+// CAMBIO: auxiliar que intenta leer un par de archivos (por ejemplo .dat o .bak)
+static bool leerParArchivos(const char nombreEst[], const char nombreNotas[],
+                            Estudiante listaEst[], int &numEst, double* ptrMatriz, int totalEval) {
+    ifstream archEst(nombreEst, ios::binary);
+    if (!archEst) return false;
+
+    int cantidad = 0;
+    archEst.read(reinterpret_cast<char*>(&cantidad), sizeof(int));
+    if (!archEst || cantidad < 0 || cantidad > MAX_EST) return false;
+
+    archEst.read(reinterpret_cast<char*>(listaEst), cantidad * sizeof(Estudiante));
+    if (!archEst) return false;
+    archEst.close();
+
+    ifstream archNotas(nombreNotas, ios::binary);
+    if (archNotas) {
+        archNotas.read(reinterpret_cast<char*>(ptrMatriz), cantidad * totalEval * sizeof(double));
+        archNotas.close();
+    }
+
+    numEst = cantidad;
+    return true;
+}
+
+bool cargarArchivosBin(Estudiante listaEst[], int &numEst, double* ptrMatriz, int totalEval) {
+    // CAMBIO: primero se intenta con los archivos .dat y, si no existen, con las copias .bak
+    if (leerParArchivos("estudiantes.dat", "notas.dat", listaEst, numEst, ptrMatriz, totalEval)) return true;
+    if (leerParArchivos("estudiantes.bak", "notas.bak", listaEst, numEst, ptrMatriz, totalEval)) return true;
+    return false;
+}
+
 void exportarActaTexto(Estudiante listaEst[], int numEst) {
     ofstream archActa("acta.txt");
     if (!archActa) {
